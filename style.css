@@ -317,3 +317,39 @@ footer{
   }
 
 }
+
+.card-img{
+  width:100%;
+  height:220px;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:#f8f8f8;
+
+  font-size:5rem;
+}
+
+.card-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+
+  display:block;
+
+  transition:transform .4s ease;
+}
+
+.gallery-card:hover .card-img img{
+  transform:scale(1.05);
+}
+
+.card-img video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+
+  display:block;
+}

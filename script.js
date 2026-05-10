@@ -1,5 +1,4 @@
 
-
 /* TYPEWRITER */
 
 const paragraphs = [
@@ -35,7 +34,7 @@ function type(){
 
     c++;
 
-    setTimeout(type,40);
+    setTimeout(type,20);
 
   }else{
 
@@ -60,27 +59,28 @@ window.onload = ()=>{
 const galleryData = [
 
 {
-  emoji:'👩‍👧',
-  title:'Mãe e filha',
-  desc:'Momentos inesquecíveis.'
+  img:'img/maeEfilho.jpeg',
+  title:'Mãe e filho',
+  desc:'Momentos inesquecíveis juntos.'
 },
 
+
 {
-  emoji:'🍰',
+  video:'img/aniversarios.mp4',
   title:'Aniversários',
-  desc:'Sempre comemorando juntos.'
+  desc:'Cada comemoração ao seu lado fica especial.'
 },
 
 {
-  emoji:'🌻',
-  title:'Jardim',
-  desc:'Flores e felicidade.'
+  img:'img/familia.jpeg',
+  title:'Família',
+  desc:'Um amor que se multiplica a cada geração.'
 },
 
 {
-  emoji:'✈️',
+  img:'img/viagens.jpeg',
   title:'Viagens',
-  desc:'Lugares incríveis.'
+  desc:'Lugares incríveis vividos ao seu lado.'
 }
 
 ];
@@ -93,22 +93,34 @@ galleryData.forEach(item=>{
 
   card.className = 'gallery-card';
 
-  card.innerHTML = `
+ card.innerHTML = `
 
-    <div class="card-img">
-      ${item.emoji}
-    </div>
+  <div class="card-img">
 
-    <div class="card-body">
-      <h3>${item.title}</h3>
-      <p>${item.desc}</p>
-    </div>
+    ${
+      item.video
+      ? `
+        <video autoplay muted loop playsinline>
+          <source src="${item.video}" type="video/mp4">
+        </video>
+      `
+      : item.img
+      ? `<img src="${item.img}" alt="${item.title}">`
+      : item.emoji
+    }
 
-    <div class="card-footer">
-      <button class="like-btn">❤️ Curtir</button>
-    </div>
+  </div>
 
-  `;
+  <div class="card-body">
+    <h3>${item.title}</h3>
+    <p>${item.desc}</p>
+  </div>
+
+  <div class="card-footer">
+    <button class="like-btn">❤️ Curtir</button>
+  </div>
+
+`;
 
   grid.appendChild(card);
 
@@ -126,7 +138,7 @@ counters.forEach(counter=>{
 
   const interval = setInterval(()=>{
 
-    current += 5;
+    current += 100;
 
     counter.innerText = current;
 
